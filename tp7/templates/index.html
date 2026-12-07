@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP7 - Flask + MySQL</title>
+    <!-- Fichier CSS du dossier static (ch6 slide 115) -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="conteneur">
+        <!-- Tableau des personnes lues dans la base MySQL -->
+        <table id="tableau">
+            <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Points</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Boucle Jinja : une ligne <tr> par ligne de la table person (ch7 slide 45 ; ch6 slide 140). Chaque ligne est un tuple : 0=id, 1=nom, 2=prenom, 3=points -->
+                {% for row in data %}
+                <tr>
+                    <!-- Double accolades Jinja pour afficher les valeurs (ch6 slide 128) -->
+                    <td>{{ row[0] }}</td>
+                    <td>{{ row[1] }}</td>
+                    <td>{{ row[2] }}</td>
+                    <!-- Le filtre format affiche 5.0 sous la forme 5 -->
+                    <td>{{ '%g'|format(row[3] or 0) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Résumé du tableau (valeurs passées par render_template, ch6 slides 126 et 128) -->
+        <div id="resume">
+            <span id="lignes">{{ lignes }} ligne(s)</span>
+            <span id="total">Total point(s)= {{ points }}</span>
+        </div>
+
+        <!-- Boutons de contrôle : liens vers les routes (ch6 slide 105) -->
+        <div id="controles">
+            <a class="btn btnConsole" href="/dataJson">Console Tableau</a>
+            <a class="btn btnSupprimer" href="/formDelete">Supprimer</a>
+            <a class="btn btnModifier" href="/formUpdate">Modifier</a>
+            <a class="btn btnAjouter" href="/formAdd">Ajouter</a>
+        </div>
+    </div>
+</body>
+</html>

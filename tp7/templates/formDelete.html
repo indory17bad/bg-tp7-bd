@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Supprimer une personne</title>
+    <!-- Fichier CSS du dossier static (ch6 slide 115) -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="conteneur">
+        <!-- Formulaire : action="/deletePerson" (ch6 slide 121), method="POST" (ch6 slide 131) -->
+        <form id="formDelete" action="/deletePerson" method="POST">
+            <!-- L'attribut name="valId" est lu côté serveur avec request.form (ch6 slide 132) -->
+            <p>
+                <label for="form_id">id:</label>
+                <input type="number" id="form_id" name="valId" min="1" required>
+            </p>
+            <!-- Bouton Supprimer : envoie le formulaire vers /deletePerson (ch6 slide 121) -->
+            <button type="submit" class="btn btnSupprimer">Supprimer</button>
+            <!-- Bouton Annuler : retour à la route / (ch6 slide 105) -->
+            <a class="btn btnAnnuler" href="/">Annuler</a>
+        </form>
+    </div>
+</body>
+</html>

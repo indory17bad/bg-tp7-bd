@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une personne</title>
+    <!-- Fichier CSS du dossier static (ch6 slide 115) -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="conteneur">
+        <!-- Formulaire : action="/addPerson" (ch6 slide 121 ; ch7 slide 107), method="POST" (ch6 slide 131) -->
+        <form id="formAdd" action="/addPerson" method="POST">
+            <!-- Les attributs name (valNom, valPrenom, valPoints) sont lus côté serveur avec request.form (ch6 slide 132) -->
+            <p>
+                <label for="form_nom">Nom:</label>
+                <input type="text" id="form_nom" name="valNom" required>
+            </p>
+            <p>
+                <label for="form_prenom">Prénom:</label>
+                <input type="text" id="form_prenom" name="valPrenom" required>
+            </p>
+            <p>
+                <label for="form_points">Points:</label>
+                <input type="number" step="any" id="form_points" name="valPoints" required>
+            </p>
+            <!-- Bouton Ajouter : envoie le formulaire vers /addPerson (ch6 slide 121) -->
+            <button type="submit" class="btn btnAjouter">Ajouter</button>
+            <!-- Bouton Annuler : retour à la route / (ch6 slide 105) -->
+            <a class="btn btnAnnuler" href="/">Annuler</a>
+        </form>
+    </div>
+</body>
+</html>

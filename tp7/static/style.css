@@ -1,0 +1,98 @@
+/* Feuille de style placée dans le dossier static (dossier static vu dans le slide 115) */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 30px;
+}
+
+#conteneur {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border: 1px solid #ddd;
+    padding: 15px;
+}
+
+/* Tableau */
+#tableau {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+#tableau th {
+    background: #007bbd;
+    color: white;
+    padding: 10px;
+}
+
+#tableau td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+#tableau td:first-child,
+#tableau td:last-child {
+    text-align: center;
+}
+
+/* Résumé */
+#resume {
+    display: flex;
+    justify-content: space-between;
+    background: #eee;
+    padding: 10px;
+    font-size: 13px;
+    color: #444;
+}
+
+/* Boutons de contrôle */
+#controles {
+    text-align: right;
+    padding: 15px 0 0 0;
+}
+
+.btn {
+    display: inline-block;
+    border: none;
+    padding: 8px 14px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btnConsole { background: #b8860b; }
+.btnSupprimer { background: #ff0000; }
+.btnAjouter { background: #00b300; }
+.btnAnnuler,
+.btnRetour { background: #0b6fc0; }
+
+/* Formulaires */
+form p {
+    margin: 12px 0;
+}
+
+form label {
+    display: inline-block;
+    width: 70px;
+    font-weight: bold;
+}
+
+form input {
+    padding: 6px;
+    width: 250px;
+}
+
+/* JSON */
+#json {
+    white-space: pre-wrap;
+    word-break: break-all;
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+/* Bouton Modifier (ajouté pour le TP7) */
+.btnModifier { background: #000000; }
